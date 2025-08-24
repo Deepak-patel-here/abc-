@@ -34,9 +34,8 @@ export function ExpandedTabs({
   activeColor = "text-primary",
   onChange,
 }) {
-
-  const router =useRouter();
-  const {selected,setSelected} = useContext(AppContext);
+  const router = useRouter();
+  const { selected, setSelected } = useContext(AppContext);
   const outsideClickRef = React.useRef(null);
 
   useOnClickOutside(outsideClickRef, () => {
@@ -44,10 +43,10 @@ export function ExpandedTabs({
     onChange?.(null);
   });
 
-  const handleSelect = (index,tab) => {
+  const handleSelect = (index, tab) => {
     setSelected(index);
     onChange?.(index);
-    if(tab.title==='Logout')  alert("Logout Successfull");
+    if (tab.title === "Logout") alert("Logout Successfull");
     router.push(tab.link);
   };
 
@@ -70,37 +69,37 @@ export function ExpandedTabs({
 
         const Icon = tab.icon;
         return (
-            <motion.button
-              key={tab.title}
-              variants={buttonVariants}
-              initial={false}
-              animate="animate"
-              custom={selected === index}
-              onClick={() => handleSelect(index,tab)}
-              transition={transition}
-              className={cn(
-                "relative flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
-                selected === index
-                  ? cn("bg-muted", activeColor)
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          <motion.button
+            key={tab.title}
+            variants={buttonVariants}
+            initial={false}
+            animate="animate"
+            custom={selected === index}
+            onClick={() => handleSelect(index, tab)}
+            transition={transition}
+            className={cn(
+              "relative flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-300",
+              selected === index
+                ? cn("bg-muted", activeColor)
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+            )}
+          >
+            <Icon size={20} />
+            <AnimatePresence initial={false}>
+              {selected === index && (
+                <motion.span
+                  variants={spanVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={transition}
+                  className="overflow-hidden"
+                >
+                  {tab.title}
+                </motion.span>
               )}
-            >
-              <Icon size={20} />
-              <AnimatePresence initial={false}>
-                {selected === index && (
-                  <motion.span
-                    variants={spanVariants}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                    transition={transition}
-                    className="overflow-hidden"
-                  >
-                    {tab.title}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+            </AnimatePresence>
+          </motion.button>
         );
       })}
     </div>

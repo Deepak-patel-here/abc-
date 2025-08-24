@@ -29,7 +29,7 @@ export default function Home({isAuth}) {
           <h1 className="max-w-2xl text-center text-5xl font-semibold tracking-tight ">
             Where ideas come alive on a shared canvas.
           </h1>
-         <button className="w-fit px-4 py-2 h-fit rounded-3xl border border-black text-xl mt-5 transition-all ease-in duration-100 hover:border-[#ffffff00] hover:bg-orange-500 hover:text-white cursor-pointer" onClick={navigateToDest}>Get Started </button>
+         <button className="w-fit px-4 py-2 h-fit rounded-4xl border border-black text-xl mt-5 transition-all ease-in duration-100 hover:border-[#ffffff00] hover:bg-orange-500 hover:text-white cursor-pointer" onClick={navigateToDest}>Get Started </button>
         </article>
       </ImageCursorTrail>
     </div>
